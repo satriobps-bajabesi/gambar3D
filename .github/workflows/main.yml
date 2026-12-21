@@ -24,26 +24,40 @@ jobs:
       - name: Install Blender
         run: |
           sudo apt-get update
-          sudo apt-get install -y libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6
-          wget -q https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz
-          tar -xf blender-5.0.1-linux-x64.tar.xz
-          echo "$PWD/blender-5.0.1-linux-x64" >> $GITHUB_PATH
+          sudo apt-get install -y blender
 
-      - name: Build .glb files
+      - name: Build karakter .glb
         run: |
           blender --background --python-exit-code 1 --python build_characters.py
 
-      - name: Siapkan folder public
+      - name: Build lingkungan & properti .glb
         run: |
+          blender --background --python-exit-code 1 --python build_environments.py
+
+      - name: Validasi 16 file .glb & siapkan folder public
+        run: |
+          set -e
           mkdir -p public
+          EXPECTED=(
+            rijal.glb satrio.glb satrio_helmet.glb akbar.glb syifa.glb aldo.glb
+            toko_kopi.glb ruangan_toko_kopi.glb meja_kopi.glb handphone_ojol.glb
+            jalan_kota_1_boulevard.glb jalan_kota_2_ruko.glb jalan_kota_3_flyover.glb
+            mobil_suv_hitam.glb mobil_sedan_hitam.glb motor_ojol.glb
+          )
+          for f in "${EXPECTED[@]}"; do
+            if [ ! -s "$f" ]; then
+              echo "MISSING ATAU KOSONG: $f"
+              exit 1
+            fi
+          done
           ls -lh *.glb
           cp *.glb public/
           if [ -f index.html ]; then cp index.html public/; fi
 
-      - name: Upload file .glb untuk diunduh
+      - name: Upload semua 16 file .glb untuk diunduh
         uses: actions/upload-artifact@v4
         with:
-          name: karakter-3d-glb
+          name: semua-aset-3d-glb
           path: public/*.glb
 
       - name: Setup GitHub Pages
