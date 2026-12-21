@@ -3,61 +3,130 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3D Character Viewer - GitHub Pages</title>
-    <!-- Google Model Viewer -->
+    <title>3D Character Viewer - GLB</title>
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
     <style>
-        body { font-family: 'Segoe UI', Arial, sans-serif; background: #121214; color: #fff; margin: 0; padding: 20px; }
-        h1 { text-align: center; margin-bottom: 5px; color: #4ade80; }
-        p.subtitle { text-align: center; color: #9ca3af; margin-bottom: 30px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1400px; margin: 0 auto; }
-        .card { background: #1e1e24; border-radius: 12px; padding: 15px; border: 1px solid #2d2d34; display: flex; flex-direction: column; align-items: center; }
-        .card h3 { margin: 10px 0 5px; color: #f3f4f6; }
-        .card p { color: #9ca3af; font-size: 14px; margin: 0 0 15px; }
-        model-viewer { width: 100%; height: 350px; background-color: #17171c; border-radius: 8px; --poster-color: transparent; }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #141519;
+            color: #f3f4f6;
+            margin: 0;
+            padding: 24px 16px 40px;
+        }
+        h1 { text-align: center; margin: 0 0 6px; color: #4ade80; font-size: 1.8rem; }
+        p.subtitle { text-align: center; color: #9ca3af; margin: 0 0 28px; font-size: 0.95rem; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1320px;
+            margin: 0 auto;
+        }
+        .card {
+            background: #1e2028;
+            border: 1px solid #2e313d;
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        model-viewer {
+            width: 100%;
+            height: 360px;
+            background: radial-gradient(circle at 50% 35%, #2c313f 0%, #191b22 100%);
+            border-radius: 10px;
+            --poster-color: transparent;
+        }
+        .card h3 { margin: 12px 0 4px; font-size: 1.05rem; color: #fff; }
+        .card p { margin: 0 0 12px; color: #9ca3af; font-size: 0.85rem; text-align: center; }
+        .btn {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: #22c55e;
+            color: #09180e;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: background 0.15s ease;
+        }
+        .btn:hover { background: #4ade80; }
+        .note {
+            max-width: 900px;
+            margin: 28px auto 0;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.84rem;
+            line-height: 1.5;
+        }
     </style>
 </head>
 <body>
-
     <h1>3D Character Viewer (GLB)</h1>
-    <p class="subtitle">Model Karakter 3D Hasil Ekspor ke GitHub Pages</p>
+    <p class="subtitle">Geser untuk memutar 360°, cubit/scroll untuk zoom wajah, mulut, baju, leher, dan tangan.</p>
 
     <div class="grid">
-        <!-- 1. RIJAL -->
         <div class="card">
-            <model-viewer src="rijal.glb" camera-controls auto-rotate shadow-intensity="1" ar></model-viewer>
+            <model-viewer src="rijal.glb" camera-controls auto-rotate rotation-per-second="18deg"
+                          environment-image="neutral" exposure="1.08" shadow-intensity="0.85"
+                          field-of-view="30deg" interaction-prompt="none" ar></model-viewer>
             <h3>1. RIJAL</h3>
-            <p>Casual Outfit (Kaus Khaki & Celana Kargo)</p>
+            <p>Kaus olive santai, celana kargo pendek, kaus kaki putih &amp; sneakers taupe</p>
+            <a class="btn" href="rijal.glb" download>Unduh rijal.glb</a>
         </div>
 
-        <!-- 2. SATRIO -->
         <div class="card">
-            <model-viewer src="satrio.glb" camera-controls auto-rotate shadow-intensity="1" ar></model-viewer>
+            <model-viewer src="satrio.glb" camera-controls auto-rotate rotation-per-second="18deg"
+                          environment-image="neutral" exposure="1.08" shadow-intensity="0.85"
+                          field-of-view="30deg" interaction-prompt="none" ar></model-viewer>
             <h3>2. SATRIO</h3>
-            <p>Ojol Driver (Jaket Hijau-Hitam & Jeans)</p>
+            <p>Tema ojol: jaket hijau-hitam strip reflektif, kaus hitam, jeans gelap &amp; sabuk</p>
+            <a class="btn" href="satrio.glb" download>Unduh satrio.glb</a>
         </div>
 
-        <!-- 3. AKBAR -->
         <div class="card">
-            <model-viewer src="akbar.glb" camera-controls auto-rotate shadow-intensity="1" ar></model-viewer>
+            <model-viewer src="satrio_helmet.glb" camera-controls auto-rotate rotation-per-second="24deg"
+                          environment-image="neutral" exposure="1.10" shadow-intensity="0.8"
+                          field-of-view="28deg" interaction-prompt="none" ar></model-viewer>
+            <h3>2B. HELM SATRIO</h3>
+            <p>Aset helm ojol terpisah (visor transparan, siap dipasang/dilepas saat animasi)</p>
+            <a class="btn" href="satrio_helmet.glb" download>Unduh satrio_helmet.glb</a>
+        </div>
+
+        <div class="card">
+            <model-viewer src="akbar.glb" camera-controls auto-rotate rotation-per-second="18deg"
+                          environment-image="neutral" exposure="1.08" shadow-intensity="0.85"
+                          field-of-view="30deg" interaction-prompt="none" ar></model-viewer>
             <h3>3. AKBAR</h3>
-            <p>Streetwear (Topi & Kemeja Flanel)</p>
+            <p>Topi baseball lengkung, kemeja flanel kotak-kotak terbuka, kaus putih &amp; jeans</p>
+            <a class="btn" href="akbar.glb" download>Unduh akbar.glb</a>
         </div>
 
-        <!-- 4. SYIFA -->
         <div class="card">
-            <model-viewer src="syifa.glb" camera-controls auto-rotate shadow-intensity="1" ar></model-viewer>
+            <model-viewer src="syifa.glb" camera-controls auto-rotate rotation-per-second="18deg"
+                          environment-image="neutral" exposure="1.08" shadow-intensity="0.85"
+                          field-of-view="30deg" interaction-prompt="none" ar></model-viewer>
             <h3>4. SYIFA</h3>
-            <p>Casual Wear (Crewneck Sage Green)</p>
+            <p>Rambut sebahu halus, crewneck hijau sage, celana panjang krem &amp; sneakers putih</p>
+            <a class="btn" href="syifa.glb" download>Unduh syifa.glb</a>
         </div>
 
-        <!-- 5. ALDO -->
         <div class="card">
-            <model-viewer src="aldo.glb" camera-controls auto-rotate shadow-intensity="1" ar></model-viewer>
+            <model-viewer src="aldo.glb" camera-controls auto-rotate rotation-per-second="18deg"
+                          environment-image="neutral" exposure="1.08" shadow-intensity="0.85"
+                          field-of-view="30deg" interaction-prompt="none" ar></model-viewer>
             <h3>5. ALDO</h3>
-            <p>Casual Layered (Kacamata & Hoodie Navy)</p>
+            <p>Kacamata lensa bening, hoodie navy bertali &amp; kupluk belakang, kaus abu-abu</p>
+            <a class="btn" href="aldo.glb" download>Unduh aldo.glb</a>
         </div>
     </div>
 
+    <p class="note">
+        Setiap karakter dilengkapi <strong>Shape Keys</strong> (<em>morph targets</em>) bawaan di dalam file <code>.glb</code>:
+        <code>Talk_A</code>, <code>Talk_O</code>, <code>Smile_Open</code>, <code>Sad</code> (pada mulut),
+        serta <code>Blink</code> (pada kelopak mata) untuk kebutuhan lip-sync dan kedip saat dirender di Blender.
+    </p>
 </body>
 </html>
