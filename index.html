@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3D Character Viewer - GLB</title>
+    <title>3D Asset Viewer - 16 GLB</title>
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
     <style>
         * { box-sizing: border-box; }
@@ -12,14 +12,22 @@
             background: #141519;
             color: #f3f4f6;
             margin: 0;
-            padding: 24px 16px 40px;
+            padding: 24px 16px 48px;
         }
         h1 { text-align: center; margin: 0 0 6px; color: #4ade80; font-size: 1.8rem; }
-        p.subtitle { text-align: center; color: #9ca3af; margin: 0 0 28px; font-size: 0.95rem; }
+        h2 {
+            max-width: 1320px;
+            margin: 32px auto 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #2e313d;
+            color: #e5e7eb;
+            font-size: 1.2rem;
+        }
+        p.subtitle { text-align: center; color: #9ca3af; margin: 0 0 18px; font-size: 0.95rem; }
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
+            gap: 18px;
             max-width: 1320px;
             margin: 0 auto;
         }
@@ -34,13 +42,13 @@
         }
         model-viewer {
             width: 100%;
-            height: 360px;
-            background: radial-gradient(circle at 50% 35%, #2c313f 0%, #191b22 100%);
+            height: 320px;
+            background: radial-gradient(circle at 50% 35%, #2d3240 0%, #191b22 100%);
             border-radius: 10px;
             --poster-color: transparent;
         }
-        .card h3 { margin: 12px 0 4px; font-size: 1.05rem; color: #fff; }
-        .card p { margin: 0 0 12px; color: #9ca3af; font-size: 0.85rem; text-align: center; }
+        .card h3 { margin: 12px 0 4px; font-size: 1.02rem; color: #fff; text-align: center; }
+        .card p { margin: 0 0 12px; color: #9ca3af; font-size: 0.84rem; text-align: center; line-height: 1.4; }
         .btn {
             display: inline-block;
             padding: 8px 14px;
@@ -49,84 +57,131 @@
             color: #09180e;
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.85rem;
-            transition: background 0.15s ease;
+            font-size: 0.84rem;
         }
         .btn:hover { background: #4ade80; }
-        .note {
-            max-width: 900px;
+        .tip {
+            max-width: 960px;
             margin: 28px auto 0;
             text-align: center;
             color: #9ca3af;
             font-size: 0.84rem;
-            line-height: 1.5;
+            line-height: 1.55;
         }
     </style>
 </head>
 <body>
-    <h1>3D Character Viewer (GLB)</h1>
-    <p class="subtitle">Geser untuk memutar 360°, cubit/scroll untuk zoom wajah, mulut, baju, leher, dan tangan.</p>
+    <h1>3D Asset Viewer (16 File GLB)</h1>
+    <p class="subtitle">Putar 360° &amp; zoom tiap model untuk mengecek detail sebelum dipakai di render video Blender.</p>
 
+    <h2>A. Karakter (6 File)</h2>
     <div class="grid">
         <div class="card">
-            <model-viewer src="rijal.glb" camera-controls auto-rotate rotation-per-second="18deg"
-                          environment-image="neutral" exposure="1.08" shadow-intensity="0.85"
-                          field-of-view="30deg" interaction-prompt="none" ar></model-viewer>
+            <model-viewer src="rijal.glb" camera-controls auto-rotate rotation-per-second="16deg" environment-image="neutral" exposure="1.08" shadow-intensity="0.8" field-of-view="30deg" interaction-prompt="none"></model-viewer>
             <h3>1. RIJAL</h3>
-            <p>Kaus olive santai, celana kargo pendek, kaus kaki putih &amp; sneakers taupe</p>
+            <p>Kaus olive, celana kargo pendek, kaus kaki putih &amp; sneakers taupe</p>
             <a class="btn" href="rijal.glb" download>Unduh rijal.glb</a>
         </div>
-
         <div class="card">
-            <model-viewer src="satrio.glb" camera-controls auto-rotate rotation-per-second="18deg"
-                          environment-image="neutral" exposure="1.08" shadow-intensity="0.85"
-                          field-of-view="30deg" interaction-prompt="none" ar></model-viewer>
+            <model-viewer src="satrio.glb" camera-controls auto-rotate rotation-per-second="16deg" environment-image="neutral" exposure="1.08" shadow-intensity="0.8" field-of-view="30deg" interaction-prompt="none"></model-viewer>
             <h3>2. SATRIO</h3>
-            <p>Tema ojol: jaket hijau-hitam strip reflektif, kaus hitam, jeans gelap &amp; sabuk</p>
+            <p>Jaket ojol hijau-hitam strip V reflektif, kaus hitam &amp; jeans gelap</p>
             <a class="btn" href="satrio.glb" download>Unduh satrio.glb</a>
         </div>
-
         <div class="card">
-            <model-viewer src="satrio_helmet.glb" camera-controls auto-rotate rotation-per-second="24deg"
-                          environment-image="neutral" exposure="1.10" shadow-intensity="0.8"
-                          field-of-view="28deg" interaction-prompt="none" ar></model-viewer>
+            <model-viewer src="satrio_helmet.glb" camera-controls auto-rotate rotation-per-second="22deg" environment-image="neutral" exposure="1.10" shadow-intensity="0.7" field-of-view="28deg" interaction-prompt="none"></model-viewer>
             <h3>2B. HELM SATRIO</h3>
-            <p>Aset helm ojol terpisah (visor transparan, siap dipasang/dilepas saat animasi)</p>
+            <p>Helm ojol terpisah untuk dipasang/dilepas saat animasi</p>
             <a class="btn" href="satrio_helmet.glb" download>Unduh satrio_helmet.glb</a>
         </div>
-
         <div class="card">
-            <model-viewer src="akbar.glb" camera-controls auto-rotate rotation-per-second="18deg"
-                          environment-image="neutral" exposure="1.08" shadow-intensity="0.85"
-                          field-of-view="30deg" interaction-prompt="none" ar></model-viewer>
+            <model-viewer src="akbar.glb" camera-controls auto-rotate rotation-per-second="16deg" environment-image="neutral" exposure="1.08" shadow-intensity="0.8" field-of-view="30deg" interaction-prompt="none"></model-viewer>
             <h3>3. AKBAR</h3>
-            <p>Topi baseball lengkung, kemeja flanel kotak-kotak terbuka, kaus putih &amp; jeans</p>
+            <p>Topi baseball lengkung, kemeja flanel kotak-kotak terbuka &amp; kaus putih</p>
             <a class="btn" href="akbar.glb" download>Unduh akbar.glb</a>
         </div>
-
         <div class="card">
-            <model-viewer src="syifa.glb" camera-controls auto-rotate rotation-per-second="18deg"
-                          environment-image="neutral" exposure="1.08" shadow-intensity="0.85"
-                          field-of-view="30deg" interaction-prompt="none" ar></model-viewer>
+            <model-viewer src="syifa.glb" camera-controls auto-rotate rotation-per-second="16deg" environment-image="neutral" exposure="1.08" shadow-intensity="0.8" field-of-view="30deg" interaction-prompt="none"></model-viewer>
             <h3>4. SYIFA</h3>
-            <p>Rambut sebahu halus, crewneck hijau sage, celana panjang krem &amp; sneakers putih</p>
+            <p>Rambut sebahu, crewneck hijau sage, celana krem &amp; sneakers putih</p>
             <a class="btn" href="syifa.glb" download>Unduh syifa.glb</a>
         </div>
-
         <div class="card">
-            <model-viewer src="aldo.glb" camera-controls auto-rotate rotation-per-second="18deg"
-                          environment-image="neutral" exposure="1.08" shadow-intensity="0.85"
-                          field-of-view="30deg" interaction-prompt="none" ar></model-viewer>
+            <model-viewer src="aldo.glb" camera-controls auto-rotate rotation-per-second="16deg" environment-image="neutral" exposure="1.08" shadow-intensity="0.8" field-of-view="30deg" interaction-prompt="none"></model-viewer>
             <h3>5. ALDO</h3>
-            <p>Kacamata lensa bening, hoodie navy bertali &amp; kupluk belakang, kaus abu-abu</p>
+            <p>Kacamata bening, hoodie navy bertali &amp; kaus abu-abu</p>
             <a class="btn" href="aldo.glb" download>Unduh aldo.glb</a>
         </div>
     </div>
 
-    <p class="note">
-        Setiap karakter dilengkapi <strong>Shape Keys</strong> (<em>morph targets</em>) bawaan di dalam file <code>.glb</code>:
-        <code>Talk_A</code>, <code>Talk_O</code>, <code>Smile_Open</code>, <code>Sad</code> (pada mulut),
-        serta <code>Blink</code> (pada kelopak mata) untuk kebutuhan lip-sync dan kedip saat dirender di Blender.
+    <h2>B. Lingkungan, Jalan Raya &amp; Properti (10 File)</h2>
+    <div class="grid">
+        <div class="card">
+            <model-viewer src="toko_kopi.glb" camera-controls auto-rotate rotation-per-second="10deg" environment-image="neutral" exposure="1.10" shadow-intensity="0.8" field-of-view="34deg" interaction-prompt="none"></model-viewer>
+            <h3>1. Toko Kopi (Eksterior)</h3>
+            <p>Kopi Senja: papan bohlam, kanopi garis, menu A-frame, bangku &amp; tanaman</p>
+            <a class="btn" href="toko_kopi.glb" download>Unduh toko_kopi.glb</a>
+        </div>
+        <div class="card">
+            <model-viewer src="ruangan_toko_kopi.glb" camera-controls auto-rotate rotation-per-second="10deg" environment-image="neutral" exposure="1.15" shadow-intensity="0.6" field-of-view="36deg" interaction-prompt="none"></model-viewer>
+            <h3>2. Ruangan Toko Kopi</h3>
+            <p>Bar espresso, etalase donat, menu dinding, sofa booth &amp; lampu gantung</p>
+            <a class="btn" href="ruangan_toko_kopi.glb" download>Unduh ruangan_toko_kopi.glb</a>
+        </div>
+        <div class="card">
+            <model-viewer src="meja_kopi.glb" camera-controls auto-rotate rotation-per-second="16deg" environment-image="neutral" exposure="1.12" shadow-intensity="0.8" field-of-view="30deg" interaction-prompt="none"></model-viewer>
+            <h3>3. Meja Kopi</h3>
+            <p>Es kopi susu, cangkir latte art, piring donat/risoles, tisu, nomor 07 &amp; sukulen</p>
+            <a class="btn" href="meja_kopi.glb" download>Unduh meja_kopi.glb</a>
+        </div>
+        <div class="card">
+            <model-viewer src="handphone_ojol.glb" camera-controls auto-rotate rotation-per-second="20deg" environment-image="neutral" exposure="1.10" shadow-intensity="0.7" field-of-view="28deg" interaction-prompt="none"></model-viewer>
+            <h3>4. Handphone Ojol</h3>
+            <p>Layar aplikasi ojol Bahasa Indonesia (skala 0.16 saat dipegang karakter)</p>
+            <a class="btn" href="handphone_ojol.glb" download>Unduh handphone_ojol.glb</a>
+        </div>
+        <div class="card">
+            <model-viewer src="jalan_kota_1_boulevard.glb" camera-controls auto-rotate rotation-per-second="8deg" environment-image="neutral" exposure="1.10" shadow-intensity="0.6" field-of-view="38deg" interaction-prompt="none"></model-viewer>
+            <h3>5A. Jalan Kota 1 (Boulevard &amp; JPO)</h3>
+            <p>6 lajur, median palem, JPO kaca, viaduct LRT &amp; skyline pencakar langit</p>
+            <a class="btn" href="jalan_kota_1_boulevard.glb" download>Unduh jalan_kota_1_boulevard.glb</a>
+        </div>
+        <div class="card">
+            <model-viewer src="jalan_kota_2_ruko.glb" camera-controls auto-rotate rotation-per-second="8deg" environment-image="neutral" exposure="1.10" shadow-intensity="0.6" field-of-view="38deg" interaction-prompt="none"></model-viewer>
+            <h3>5B. Jalan Kota 2 (Kawasan Ruko)</h3>
+            <p>Apotek, Warung Makan, Minimaret, Kelontong, zebra cross &amp; kabel listrik</p>
+            <a class="btn" href="jalan_kota_2_ruko.glb" download>Unduh jalan_kota_2_ruko.glb</a>
+        </div>
+        <div class="card">
+            <model-viewer src="jalan_kota_3_flyover.glb" camera-controls auto-rotate rotation-per-second="8deg" environment-image="neutral" exposure="1.10" shadow-intensity="0.6" field-of-view="38deg" interaction-prompt="none"></model-viewer>
+            <h3>5C. Jalan Kota 3 (Flyover Simpang)</h3>
+            <p>Simpang 4 zebra cross, 2 jalur flyover susun, lampu lalu lintas &amp; rambu</p>
+            <a class="btn" href="jalan_kota_3_flyover.glb" download>Unduh jalan_kota_3_flyover.glb</a>
+        </div>
+        <div class="card">
+            <model-viewer src="mobil_suv_hitam.glb" camera-controls auto-rotate rotation-per-second="14deg" environment-image="neutral" exposure="1.25" shadow-intensity="0.8" field-of-view="32deg" interaction-prompt="none"></model-viewer>
+            <h3>6A. Mobil Hitam SUV</h3>
+            <p>Gril krom, lampu LED, roof rail, footstep &amp; pelat B 1234 CEO</p>
+            <a class="btn" href="mobil_suv_hitam.glb" download>Unduh mobil_suv_hitam.glb</a>
+        </div>
+        <div class="card">
+            <model-viewer src="mobil_sedan_hitam.glb" camera-controls auto-rotate rotation-per-second="14deg" environment-image="neutral" exposure="1.25" shadow-intensity="0.8" field-of-view="32deg" interaction-prompt="none"></model-viewer>
+            <h3>6B. Mobil Hitam Sedan</h3>
+            <p>Siluet eksekutif, gril kembar krom, spoiler tipis &amp; pelat B 1 CEO</p>
+            <a class="btn" href="mobil_sedan_hitam.glb" download>Unduh mobil_sedan_hitam.glb</a>
+        </div>
+        <div class="card">
+            <model-viewer src="motor_ojol.glb" camera-controls auto-rotate rotation-per-second="16deg" environment-image="neutral" exposure="1.12" shadow-intensity="0.8" field-of-view="32deg" interaction-prompt="none"></model-viewer>
+            <h3>7. Motor Ojol</h3>
+            <p>Matic hitam-hijau, objek terpisah: Ojol_Box &amp; Ojol_Helmet</p>
+            <a class="btn" href="motor_ojol.glb" download>Unduh motor_ojol.glb</a>
+        </div>
+    </div>
+
+    <p class="tip">
+        Tips pemakaian di skrip render video: <code>Ojol_Box</code> dan <code>Ojol_Helmet</code> pada <code>motor_ojol.glb</code>
+        serta objek <code>Traffic_*</code> di jalan raya sengaja dipisah namanya supaya bisa disembunyikan/dipindah dengan bebas.
+        Untuk <code>handphone_ojol.glb</code>, set <code>scale = (0.16, 0.16, 0.16)</code> saat ditempelkan ke tulang tangan karakter.
     </p>
 </body>
 </html>
